@@ -47,7 +47,8 @@ export function heroCard(deal) {
       <p class="prices big"><span class="price">${usd(deal.price)}</span> <s>${usd(deal.was)}</s>
         <span class="off">-${percentOff(deal)}%</span> ${chip(deal)}</p>
       <p class="hero-note">${esc(deal.verdict.note)}</p>
-      <p class="checked">At ${esc(deal.store)} · checked ${esc(checkedWhen(deal.checked))} · read in ${esc(deal.source)}</p>
+      <p class="checked hero-checked">At ${esc(deal.store)} · checked ${esc(checkedWhen(deal.checked))}</p>
+      <p class="checked hero-source">Read in: ${esc(deal.source)}</p>
       <p class="card-links"><a class="cta" href="${esc(deal.url)}" rel="noopener">See it at ${esc(deal.store)} →</a>
         <a href="#/deal/${encodeURIComponent(deal.id)}">Full check &amp; store comparison</a></p>
     </div>
@@ -100,7 +101,12 @@ export function grid(shown) {
 function compareRows(deal) {
   return [...deal.compare]
     .sort((a, b) => a.price - b.price)
-    .map((c) => `<tr${c.store === deal.store ? ' class="here"' : ''}><td>${esc(c.store)}</td><td>${usd(c.price)}</td><td>${c.store === deal.store ? 'this listing' : `+${usd(c.price - deal.price)}`}</td></tr>`)
+    .map((c) => {
+      if (c.store === deal.store) return `<tr class="here"><td>${esc(c.store)}</td><td>${usd(c.price)}</td><td>this listing</td></tr>`;
+      const diff = c.price - deal.price;
+      const vs = diff === 0 ? '+$0' : diff > 0 ? `+${usd(diff)}` : `-${usd(-diff)}`;
+      return `<tr><td>${esc(c.store)}</td><td>${usd(c.price)}</td><td>${vs}</td></tr>`;
+    })
     .join('');
 }
 
@@ -133,6 +139,11 @@ export function dealPage(deal) {
         <span class="off">-${percentOff(deal)}% — save ${usd(saved(deal))}</span></p>
       <p class="verdict-line">${chip(deal)} <span>${esc(deal.verdict.note)}</span></p>
       <p><a class="cta" href="${esc(deal.url)}" rel="noopener">See it at ${esc(deal.store)} →</a></p>
+      <aside class="price-check">
+        <h2>Price check</h2>
+        <p>Checked <strong>${esc(checkedWhen(deal.checked))}</strong> — read in ${esc(deal.source)}.</p>
+        <p>Prices can change or sell out; confirm the price at the store before you pay.</p>
+      </aside>
     </div>
     <div class="deal-side">
       ${compareTable(deal)}

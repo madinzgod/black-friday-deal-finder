@@ -66,6 +66,8 @@ a { color: var(--amber); }
 .hero h2 { margin: 0 0 6px; font-size: 30px; line-height: 1.2; }
 .hero h2 a { color: var(--ink); text-decoration: none; }
 .hero-note { margin: 8px 0; max-width: 62ch; }
+.hero-checked { margin: 10px 0 0; }
+.hero-source { margin: 2px 0 0; }
 .hero .glyph { width: 92px; height: 92px; flex: none; }
 
 /* Product mark: an original SVG silhouette in place of a photo, so nothing is
@@ -178,6 +180,21 @@ a { color: var(--amber); }
 .compare th { background: var(--panel-2); }
 .compare tr.here td { background: var(--panel); font-weight: 700; }
 .deal-side .facts { margin: 18px 0 0; }
+
+/* The price-check callout under the deal page's CTA: the check time and the
+   source, surfaced where the shopper acts, filling the left column's void. */
+.price-check {
+  margin-top: 22px;
+  padding: 14px 16px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--amber);
+  border-radius: 10px;
+  max-width: 560px;
+}
+.price-check h2 { margin: 0 0 6px; font-size: 16px; }
+.price-check p { margin: 4px 0; font-size: 14px; }
+.price-check p + p { color: var(--muted); }
 
 /* More deals from the same category, ending the deal page with somewhere to go. */
 .more { margin-top: 30px; }
