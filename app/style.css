@@ -189,7 +189,7 @@ a { color: var(--amber); }
   border: 1px solid var(--line);
   border-left: 4px solid var(--amber);
   border-radius: 10px;
-  max-width: 560px;
+  max-width: 640px;
 }
 .price-check h2 { margin: 0 0 6px; font-size: 16px; }
 .price-check p { margin: 4px 0; font-size: 14px; }
@@ -213,6 +213,15 @@ footer { margin-top: 44px; border-top: 1px solid var(--line); padding-top: 14px;
   .grid { grid-template-columns: 1fr; }
   .hero-main { grid-template-columns: 1fr; }
   .deal-layout { grid-template-columns: 1fr; }
+  /* On a phone the cross-store comparison is the decision the shopper
+     needs right after the price, so it comes before the price-check
+     callout: the phone screenshot then shows the full comparison table
+     instead of cutting it mid-way. display:contents lets the callout
+     (a child of .deal-main) be ordered after .deal-side without
+     touching the desktop two-column layout. */
+  .deal-main { display: contents; }
+  .deal-side { order: 6; }
+  .price-check { order: 7; }
   .hero h2 { font-size: 25px; }
   .prices.big .price { font-size: 34px; }
   .brand { font-size: 28px; }
