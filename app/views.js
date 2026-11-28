@@ -51,8 +51,17 @@ export function heroCard(deal) {
       <p class="card-links"><a class="cta" href="${esc(deal.url)}" rel="noopener">See it at ${esc(deal.store)} →</a>
         <a href="#/deal/${encodeURIComponent(deal.id)}">Full check &amp; store comparison</a></p>
     </div>
+    ${heroCompare(deal)}
   </div>
 </section>`;
+}
+
+// The hero deal's cross-store comparison, compact, so the cover shows the
+// proof instead of the empty right half of the hero box.
+function heroCompare(deal) {
+  if (!deal.compare) return '';
+  return `<div class="hero-compare"><h3>Same product, other stores</h3>
+<table class="compare compact"><thead><tr><th>Store</th><th>Price</th><th>vs this deal</th></tr></thead><tbody>${compareRows(deal)}</tbody></table></div>`;
 }
 
 export function board(hero) {
@@ -88,14 +97,29 @@ export function grid(shown) {
   return shown.map(card).join('');
 }
 
-function compareTable(deal) {
-  if (!deal.compare) return '';
-  const rows = [...deal.compare]
+function compareRows(deal) {
+  return [...deal.compare]
     .sort((a, b) => a.price - b.price)
     .map((c) => `<tr${c.store === deal.store ? ' class="here"' : ''}><td>${esc(c.store)}</td><td>${usd(c.price)}</td><td>${c.store === deal.store ? 'this listing' : `+${usd(c.price - deal.price)}`}</td></tr>`)
     .join('');
+}
+
+function compareTable(deal) {
+  if (!deal.compare) return '';
   return `<h2>Same product, other stores</h2>
-<table class="compare"><thead><tr><th>Store</th><th>Price</th><th>Against this deal</th></tr></thead><tbody>${rows}</tbody></table>`;
+<table class="compare"><thead><tr><th>Store</th><th>Price</th><th>Against this deal</th></tr></thead><tbody>${compareRows(deal)}</tbody></table>`;
+}
+
+// Up to three more deals from the same category, best first, so a deal page
+// ends with somewhere to go instead of empty space.
+function moreLike(deal) {
+  const more = deals
+    .filter((d) => d.category === deal.category && d.id !== deal.id)
+    .sort(boardOrder)
+    .slice(0, 3);
+  if (more.length === 0) return '';
+  return `<section class="more"><h2>More ${esc(deal.category)} deals</h2>
+<div class="grid">${more.map(card).join('')}</div></section>`;
 }
 
 export function dealPage(deal) {
@@ -112,15 +136,16 @@ export function dealPage(deal) {
     </div>
     <div class="deal-side">
       ${compareTable(deal)}
+      <dl class="facts">
+        <dt>Store</dt><dd>${esc(deal.store)}</dd>
+        <dt>Category</dt><dd>${esc(deal.category)}</dd>
+        <dt>Sale price</dt><dd>${usd(deal.price)} (usually ${usd(deal.was)})</dd>
+        <dt>Price checked</dt><dd>${esc(checkedWhen(deal.checked))}</dd>
+        <dt>Read in</dt><dd>${esc(deal.source)}</dd>
+      </dl>
     </div>
   </div>
-  <dl class="facts">
-    <dt>Store</dt><dd>${esc(deal.store)}</dd>
-    <dt>Category</dt><dd>${esc(deal.category)}</dd>
-    <dt>Sale price</dt><dd>${usd(deal.price)} (usually ${usd(deal.was)})</dd>
-    <dt>Price checked</dt><dd>${esc(checkedWhen(deal.checked))}</dd>
-    <dt>Read in</dt><dd>${esc(deal.source)}</dd>
-  </dl>
+  ${moreLike(deal)}
 </article>`;
 }
 

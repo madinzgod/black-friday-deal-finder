@@ -62,7 +62,7 @@ a { color: var(--amber); }
   border-radius: 14px;
 }
 .hero-tag { margin: 0 0 8px; color: var(--amber); font-weight: 800; letter-spacing: 1px; text-transform: uppercase; font-size: 13px; }
-.hero-main { display: flex; gap: 20px; align-items: flex-start; }
+.hero-main { display: grid; grid-template-columns: 92px minmax(0, 1fr) 300px; gap: 20px; align-items: start; }
 .hero h2 { margin: 0 0 6px; font-size: 30px; line-height: 1.2; }
 .hero h2 a { color: var(--ink); text-decoration: none; }
 .hero-note { margin: 8px 0; max-width: 62ch; }
@@ -158,8 +158,12 @@ a { color: var(--amber); }
 
 .empty { grid-column: 1 / -1; padding: 26px; text-align: center; color: var(--muted); background: var(--panel); border: 1px dashed var(--line); border-radius: 12px; }
 
-/* One deal's page: facts on the left, the cross-store comparison beside them,
-   so the comparison is in the first screen instead of below the fold. */
+/* The hero deal's comparison, compact, filling the hero's right side. */
+.hero-compare h3 { margin: 2px 0 6px; font-size: 15px; }
+.compare.compact th, .compare.compact td { padding: 4px 10px; font-size: 14px; }
+.compare.compact { margin: 0; min-width: 0; }
+
+/* One deal's page: facts beside the comparison, and more deals below. */
 .back a { text-decoration: none; font-weight: 600; }
 .deal-layout { display: grid; grid-template-columns: 1fr 360px; gap: 8px 36px; align-items: start; }
 .deal-side h2 { font-size: 20px; margin: 6px 0 8px; }
@@ -173,6 +177,11 @@ a { color: var(--amber); }
 .compare th, .compare td { border: 1px solid var(--line); padding: 7px 12px; text-align: left; }
 .compare th { background: var(--panel-2); }
 .compare tr.here td { background: var(--panel); font-weight: 700; }
+.deal-side .facts { margin: 18px 0 0; }
+
+/* More deals from the same category, ending the deal page with somewhere to go. */
+.more { margin-top: 30px; }
+.more h2 { font-size: 22px; margin: 0 0 12px; }
 .how { max-width: 72ch; }
 .how h1 { font-size: 30px; }
 
@@ -181,10 +190,12 @@ footer { margin-top: 44px; border-top: 1px solid var(--line); padding-top: 14px;
 /* Phone: one column, the toolbar stacks, prices stay big. */
 @media (max-width: 900px) {
   .grid { grid-template-columns: repeat(2, 1fr); }
+  .hero-main { grid-template-columns: 92px minmax(0, 1fr); }
+  .hero-compare { grid-column: 1 / -1; }
 }
 @media (max-width: 600px) {
   .grid { grid-template-columns: 1fr; }
-  .hero-main { flex-direction: column; }
+  .hero-main { grid-template-columns: 1fr; }
   .deal-layout { grid-template-columns: 1fr; }
   .hero h2 { font-size: 25px; }
   .prices.big .price { font-size: 34px; }

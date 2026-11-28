@@ -7,7 +7,10 @@ export const usd = (n) =>
 
 export const percentOff = (deal) => Math.round((1 - deal.price / deal.was) * 100);
 
-export const saved = (deal) => deal.was - deal.price;
+// The saving, rounded to cents first: the raw float difference of two .99
+// prices leaves dust (199.99 - 79.99 = 120.00000000000001), which used to
+// print as "Save $120.00".
+export const saved = (deal) => Math.round((deal.was - deal.price) * 100) / 100;
 
 // "Checked Sat 28 Nov 2026, 01:14 UTC" — the time the price was read, in the open.
 export const checkedWhen = (iso) =>
