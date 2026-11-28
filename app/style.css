@@ -66,9 +66,10 @@ a { color: var(--amber); }
 .hero h2 { margin: 0 0 6px; font-size: 30px; line-height: 1.2; }
 .hero h2 a { color: var(--ink); text-decoration: none; }
 .hero-note { margin: 8px 0; max-width: 62ch; }
-.hero .glyph { width: 92px; height: 92px; font-size: 46px; flex: none; }
+.hero .glyph { width: 92px; height: 92px; flex: none; }
 
-/* Product glyph: a letter tile in place of a photo, so nothing is hotlinked. */
+/* Product mark: an original SVG silhouette in place of a photo, so nothing is
+   hotlinked. The tile holds the drawing; the drawing fills it. */
 .glyph {
   width: 56px;
   height: 56px;
@@ -79,9 +80,10 @@ a { color: var(--amber); }
   background: var(--panel-2);
   border: 1px solid var(--line);
   color: var(--amber);
-  font-size: 28px;
-  font-weight: 800;
+  padding: 7px;
+  flex: none;
 }
+.glyph svg { width: 100%; height: 100%; display: block; }
 
 /* The filter bar. */
 .toolbar {
@@ -156,15 +158,18 @@ a { color: var(--amber); }
 
 .empty { grid-column: 1 / -1; padding: 26px; text-align: center; color: var(--muted); background: var(--panel); border: 1px dashed var(--line); border-radius: 12px; }
 
-/* One deal's page. */
+/* One deal's page: facts on the left, the cross-store comparison beside them,
+   so the comparison is in the first screen instead of below the fold. */
 .back a { text-decoration: none; font-weight: 600; }
-.deal-page .glyph { width: 76px; height: 76px; font-size: 38px; margin-bottom: 10px; }
+.deal-layout { display: grid; grid-template-columns: 1fr 360px; gap: 8px 36px; align-items: start; }
+.deal-side h2 { font-size: 20px; margin: 6px 0 8px; }
+.deal-page .glyph { width: 76px; height: 76px; margin-bottom: 10px; }
 .deal-page h1 { font-size: 32px; line-height: 1.2; margin: 4px 0 8px; }
 .verdict-line { display: flex; gap: 10px; align-items: flex-start; max-width: 68ch; font-size: 17px; }
 .facts { display: grid; grid-template-columns: max-content 1fr; gap: 5px 18px; margin: 18px 0; max-width: 640px; }
 .facts dt { font-weight: 700; color: var(--muted); }
 .facts dd { margin: 0; }
-.compare { border-collapse: collapse; margin: 10px 0 20px; min-width: 320px; }
+.compare { border-collapse: collapse; margin: 10px 0 20px; min-width: 320px; width: 100%; }
 .compare th, .compare td { border: 1px solid var(--line); padding: 7px 12px; text-align: left; }
 .compare th { background: var(--panel-2); }
 .compare tr.here td { background: var(--panel); font-weight: 700; }
@@ -180,6 +185,7 @@ footer { margin-top: 44px; border-top: 1px solid var(--line); padding-top: 14px;
 @media (max-width: 600px) {
   .grid { grid-template-columns: 1fr; }
   .hero-main { flex-direction: column; }
+  .deal-layout { grid-template-columns: 1fr; }
   .hero h2 { font-size: 25px; }
   .prices.big .price { font-size: 34px; }
   .brand { font-size: 28px; }

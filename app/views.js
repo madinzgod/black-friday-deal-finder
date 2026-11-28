@@ -5,6 +5,7 @@
 
 import { deals } from './data.js';
 import { checkedWhen, percentOff, saved, usd, verdictLabel, verdictRank } from './format.js';
+import { mark } from './marks.js';
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
@@ -18,7 +19,7 @@ export const boardOrder = (a, b) =>
 const chip = (deal) =>
   `<span class="chip chip-${deal.verdict.level}">${verdictLabel[deal.verdict.level]}</span>`;
 
-const glyph = (deal) => `<div class="glyph" aria-hidden="true">${esc(deal.title.trim()[0])}</div>`;
+const glyph = (deal) => `<div class="glyph" aria-hidden="true">${mark(deal)}</div>`;
 
 export function card(deal) {
   return `<article class="card">
@@ -100,11 +101,19 @@ function compareTable(deal) {
 export function dealPage(deal) {
   return `<p class="back"><a href="#/">← All deals</a></p>
 <article class="deal-page">
-  ${glyph(deal)}
-  <h1>${esc(deal.title)}</h1>
-  <p class="prices big"><span class="price">${usd(deal.price)}</span> <s>${usd(deal.was)}</s>
-    <span class="off">-${percentOff(deal)}% — save ${usd(saved(deal))}</span></p>
-  <p class="verdict-line">${chip(deal)} <span>${esc(deal.verdict.note)}</span></p>
+  <div class="deal-layout">
+    <div class="deal-main">
+      ${glyph(deal)}
+      <h1>${esc(deal.title)}</h1>
+      <p class="prices big"><span class="price">${usd(deal.price)}</span> <s>${usd(deal.was)}</s>
+        <span class="off">-${percentOff(deal)}% — save ${usd(saved(deal))}</span></p>
+      <p class="verdict-line">${chip(deal)} <span>${esc(deal.verdict.note)}</span></p>
+      <p><a class="cta" href="${esc(deal.url)}" rel="noopener">See it at ${esc(deal.store)} →</a></p>
+    </div>
+    <div class="deal-side">
+      ${compareTable(deal)}
+    </div>
+  </div>
   <dl class="facts">
     <dt>Store</dt><dd>${esc(deal.store)}</dd>
     <dt>Category</dt><dd>${esc(deal.category)}</dd>
@@ -112,8 +121,6 @@ export function dealPage(deal) {
     <dt>Price checked</dt><dd>${esc(checkedWhen(deal.checked))}</dd>
     <dt>Read in</dt><dd>${esc(deal.source)}</dd>
   </dl>
-  <p><a class="cta" href="${esc(deal.url)}" rel="noopener">See it at ${esc(deal.store)} →</a></p>
-  ${compareTable(deal)}
 </article>`;
 }
 
