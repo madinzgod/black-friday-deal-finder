@@ -47,8 +47,7 @@ export function heroCard(deal) {
       <p class="prices big"><span class="price">${usd(deal.price)}</span> <s>${usd(deal.was)}</s>
         <span class="off">-${percentOff(deal)}%</span> ${chip(deal)}</p>
       <p class="hero-note">${esc(deal.verdict.note)}</p>
-      <p class="checked hero-checked">At ${esc(deal.store)} · checked ${esc(checkedWhen(deal.checked))}</p>
-      <p class="checked hero-source">Read in: ${esc(deal.source)}</p>
+      <p class="checked hero-checked">Checked ${esc(checkedWhen(deal.checked))} · Read in: ${esc(deal.source)}</p>
       <p class="card-links"><a class="cta" href="${esc(deal.url)}" rel="noopener">See it at ${esc(deal.store)} →</a>
         <a href="#/deal/${encodeURIComponent(deal.id)}">Full check &amp; store comparison</a></p>
     </div>

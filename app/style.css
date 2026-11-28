@@ -55,19 +55,18 @@ a { color: var(--amber); }
 
 /* The hero deal: the one card a shrunk screenshot must sell on its own. */
 .hero {
-  margin: 22px 0 6px;
-  padding: 20px 22px;
+  margin: 16px 0 6px;
+  padding: 16px 22px;
   background: linear-gradient(135deg, var(--panel-2), var(--panel));
   border: 1px solid var(--amber);
   border-radius: 14px;
 }
 .hero-tag { margin: 0 0 8px; color: var(--amber); font-weight: 800; letter-spacing: 1px; text-transform: uppercase; font-size: 13px; }
 .hero-main { display: grid; grid-template-columns: 92px minmax(0, 1fr) 300px; gap: 20px; align-items: start; }
-.hero h2 { margin: 0 0 6px; font-size: 30px; line-height: 1.2; }
+.hero h2 { margin: 0 0 6px; font-size: 28px; line-height: 1.2; }
 .hero h2 a { color: var(--ink); text-decoration: none; }
-.hero-note { margin: 8px 0; max-width: 62ch; }
+.hero-note { margin: 8px 0; }
 .hero-checked { margin: 10px 0 0; }
-.hero-source { margin: 2px 0 0; }
 .hero .glyph { width: 92px; height: 92px; flex: none; }
 
 /* Product mark: an original SVG silhouette in place of a photo, so nothing is
@@ -93,8 +92,8 @@ a { color: var(--amber); }
   flex-wrap: wrap;
   gap: 10px 16px;
   align-items: end;
-  margin: 18px 0 4px;
-  padding: 14px 16px;
+  margin: 12px 0 4px;
+  padding: 10px 16px;
   background: var(--panel);
   border: 1px solid var(--line);
   border-radius: 12px;
@@ -122,7 +121,7 @@ a { color: var(--amber); }
 .card {
   display: flex;
   gap: 12px;
-  padding: 14px;
+  padding: 12px 14px;
   background: var(--panel);
   border: 1px solid var(--line);
   border-radius: 12px;

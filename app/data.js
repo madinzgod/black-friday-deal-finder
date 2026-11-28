@@ -16,7 +16,7 @@ export const deals = [
     checked: "2026-11-28T04:30:00Z",
     source: "The Shortcut; Benzinga; The Sun Report",
     hero: true,
-    verdict: { level: "strong", note: "Down to $149 at Amazon and Walmart, $149.99 at Best Buy and Target — a real sale price everywhere, not one store's teaser." },
+    verdict: { level: "strong", note: "Down to $149 at Amazon and Walmart — a real sale price everywhere." },
     compare: [
       { store: "Amazon", price: 149 },
       { store: "Walmart", price: 149 },
