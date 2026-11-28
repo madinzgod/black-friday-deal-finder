@@ -1,0 +1,190 @@
+/* DealHunt's look: a deep-plum board with warm paper text, amber prices big enough to
+   read in a shrunk screenshot, and one colour per verdict so a shopper can scan the
+   board by trust before they scan it by price. No webfonts, no images: system type
+   and CSS shapes only, so the first load stays a few kilobytes. */
+
+:root {
+  --bg: #17101f;
+  --panel: #241736;
+  --panel-2: #2d1d45;
+  --ink: #f8ecdc;
+  --muted: #cdbfdd;
+  --amber: #ffb03a;
+  --price: #ffd23e;
+  --hot: #ff5d47;
+  --low: #2fbf71;
+  --strong: #ff8a3d;
+  --fair: #8fa3c8;
+  --line: #453061;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0 auto;
+  max-width: 1180px;
+  padding: 0 18px 56px;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+a { color: var(--amber); }
+
+.site-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 18px;
+  padding: 20px 0 14px;
+  border-bottom: 2px solid var(--line);
+}
+
+.brand {
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.brand span { color: var(--amber); }
+
+.tagline { margin: 0; color: var(--muted); font-size: 17px; }
+.site-head nav { margin-left: auto; font-size: 16px; }
+.site-head nav a { text-decoration: none; font-weight: 600; }
+
+/* The hero deal: the one card a shrunk screenshot must sell on its own. */
+.hero {
+  margin: 22px 0 6px;
+  padding: 20px 22px;
+  background: linear-gradient(135deg, var(--panel-2), var(--panel));
+  border: 1px solid var(--amber);
+  border-radius: 14px;
+}
+.hero-tag { margin: 0 0 8px; color: var(--amber); font-weight: 800; letter-spacing: 1px; text-transform: uppercase; font-size: 13px; }
+.hero-main { display: flex; gap: 20px; align-items: flex-start; }
+.hero h2 { margin: 0 0 6px; font-size: 30px; line-height: 1.2; }
+.hero h2 a { color: var(--ink); text-decoration: none; }
+.hero-note { margin: 8px 0; max-width: 62ch; }
+.hero .glyph { width: 92px; height: 92px; font-size: 46px; flex: none; }
+
+/* Product glyph: a letter tile in place of a photo, so nothing is hotlinked. */
+.glyph {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  color: var(--amber);
+  font-size: 28px;
+  font-weight: 800;
+}
+
+/* The filter bar. */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  align-items: end;
+  margin: 18px 0 4px;
+  padding: 14px 16px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.toolbar label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
+.toolbar .search { flex: 1 1 220px; }
+.toolbar input, .toolbar select {
+  font: 16px system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 10px;
+  text-transform: none;
+  letter-spacing: normal;
+}
+.count { color: var(--muted); margin: 10px 2px; font-size: 14px; }
+
+/* The card grid. */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+.card {
+  display: flex;
+  gap: 12px;
+  padding: 14px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.card-body { min-width: 0; }
+.card h3 { margin: 2px 0 6px; font-size: 17px; line-height: 1.3; }
+.card h3 a { color: var(--ink); text-decoration: none; }
+.card-meta { margin: 0; color: var(--muted); font-size: 13px; }
+.card-meta .store { color: var(--amber); font-weight: 700; }
+
+.prices { margin: 4px 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+.price { color: var(--price); font-size: 26px; font-weight: 800; }
+.prices.big .price { font-size: 40px; }
+.prices s { color: var(--muted); font-size: 17px; }
+.off { background: var(--hot); color: #fff; font-weight: 800; border-radius: 6px; padding: 1px 7px; font-size: 15px; }
+.save { margin: 2px 0; font-weight: 600; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.checked { margin: 4px 0; color: var(--muted); font-size: 13px; }
+.card-links { margin: 6px 0 0; font-size: 15px; }
+
+.chip { border-radius: 999px; padding: 1px 9px; font-size: 12.5px; font-weight: 800; color: #17101f; white-space: nowrap; }
+.chip-low { background: var(--low); }
+.chip-strong { background: var(--strong); }
+.chip-fair { background: var(--fair); }
+
+.cta {
+  display: inline-block;
+  background: var(--amber);
+  color: #17101f !important;
+  font-weight: 800;
+  padding: 9px 16px;
+  border-radius: 9px;
+  text-decoration: none;
+  margin-right: 10px;
+}
+
+.empty { grid-column: 1 / -1; padding: 26px; text-align: center; color: var(--muted); background: var(--panel); border: 1px dashed var(--line); border-radius: 12px; }
+
+/* One deal's page. */
+.back a { text-decoration: none; font-weight: 600; }
+.deal-page .glyph { width: 76px; height: 76px; font-size: 38px; margin-bottom: 10px; }
+.deal-page h1 { font-size: 32px; line-height: 1.2; margin: 4px 0 8px; }
+.verdict-line { display: flex; gap: 10px; align-items: flex-start; max-width: 68ch; font-size: 17px; }
+.facts { display: grid; grid-template-columns: max-content 1fr; gap: 5px 18px; margin: 18px 0; max-width: 640px; }
+.facts dt { font-weight: 700; color: var(--muted); }
+.facts dd { margin: 0; }
+.compare { border-collapse: collapse; margin: 10px 0 20px; min-width: 320px; }
+.compare th, .compare td { border: 1px solid var(--line); padding: 7px 12px; text-align: left; }
+.compare th { background: var(--panel-2); }
+.compare tr.here td { background: var(--panel); font-weight: 700; }
+.how { max-width: 72ch; }
+.how h1 { font-size: 30px; }
+
+footer { margin-top: 44px; border-top: 1px solid var(--line); padding-top: 14px; color: var(--muted); font-size: 14px; max-width: 78ch; }
+
+/* Phone: one column, the toolbar stacks, prices stay big. */
+@media (max-width: 900px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 600px) {
+  .grid { grid-template-columns: 1fr; }
+  .hero-main { flex-direction: column; }
+  .hero h2 { font-size: 25px; }
+  .prices.big .price { font-size: 34px; }
+  .brand { font-size: 28px; }
+  .site-head nav { margin-left: 0; }
+  .toolbar label { flex: 1 1 40%; }
+  .facts { grid-template-columns: 1fr; gap: 0; }
+  .facts dd { margin-bottom: 8px; }
+}
